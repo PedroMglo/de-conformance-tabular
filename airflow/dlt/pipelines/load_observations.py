@@ -9,9 +9,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 import dlt
 from openlineage.client import OpenLineageClient
-from openlineage.client.event_v2 import Dataset, EventType, Job, Run, RunEvent
+from openlineage.client.event_v2 import Dataset, Job, Run, RunEvent
 from openlineage.client.facet_v2 import parent_run
 from openlineage.client.naming.dataset import Postgres
+from openlineage.client.run import RunState as EventType
 from sources.synthetic_observations import observations
 parser=argparse.ArgumentParser();parser.add_argument('--batch',type=int,required=True);parser.add_argument('--artifacts',type=Path,required=True);args=parser.parse_args()
 credentials=json.load(sys.stdin)
