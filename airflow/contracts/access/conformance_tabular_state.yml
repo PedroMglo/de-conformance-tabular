@@ -1,0 +1,15 @@
+contract_version: 1
+access:
+  id: conformance_tabular_state
+  type: volume
+  host: null
+  port: null
+  protocol: null
+  volume: conformance_tabular_state
+  mount_path: /opt/airflow/project-state/conformance-tabular
+  mode: rw
+request:
+  project_id: conformance-tabular
+  required_by:
+  - conformance-tabular.synthetic.materialize
+  justification: Persistir estado incremental dlt isolado por consumidor e ambiente.

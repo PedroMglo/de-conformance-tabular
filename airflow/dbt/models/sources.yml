@@ -1,0 +1,8 @@
+version: 2
+sources:
+- name: synthetic
+  schema: raw
+  description: Apenas amostras determinísticas de conformidade.
+  tables:
+  - name: observations
+    description: 'Grão: uma observação sintética por id.'

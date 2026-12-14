@@ -1,0 +1,25 @@
+name: conformance_tabular
+version: 1.0.0
+config-version: 2
+profile: conformance_tabular
+model-paths:
+- models
+seed-paths:
+- seeds
+test-paths:
+- tests
+analysis-paths:
+- analyses
+macro-paths:
+- macros
+snapshot-paths:
+- snapshots
+models:
+  conformance_tabular:
+    staging:
+      +schema: staging
+    intermediate:
+      +schema: intermediate
+    marts:
+      +schema: marts
+      +materialized: table

@@ -1,0 +1,23 @@
+contract_version: 1
+connection:
+  conn_id: conformance_tabular_dbt
+  conn_type: postgres
+  description: Acesso sintético dbt do consumidor conformance-tabular
+  host: null
+  port: null
+  schema: null
+  login: null
+  password: null
+  extra:
+    sslmode: verify-full
+    sslrootcert: /run/project-secrets/ca.crt
+    sslcert: /run/project-secrets/conformance_tabular_dbt.crt
+    sslkey: /run/project-secrets/conformance_tabular_dbt.key
+credentials:
+  secret_ref: conformance_tabular_dbt
+request:
+  project_id: conformance-tabular
+  required_by:
+  - conformance-tabular.synthetic.materialize
+  justification: Ligar exclusivamente à base sintética do ambiente para transformações
+    e testes SQL dbt.

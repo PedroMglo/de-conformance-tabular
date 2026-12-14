@@ -1,0 +1,24 @@
+contract_version: '1.0'
+project_id: conformance-tabular
+name: de-conformance-tabular
+description: Consumidor sintético e determinístico para conformidade da plataforma;
+  sem dados reais.
+ownership:
+  owner: PedroMglo
+  repository: PedroMglo/de-conformance-tabular
+components:
+- airflow
+- dbt
+- dlt
+- openlineage
+environment: null
+criticality: low
+resources:
+  runtime: conformance-tabular-py312-v1
+  connections:
+  - conformance_tabular_raw
+  - conformance_tabular_dbt
+  pools:
+  - conformance_tabular_tasks
+  state_mib: 256
+  artifact_retention_days: 14

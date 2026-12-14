@@ -1,0 +1,15 @@
+contract_version: 1
+access:
+  id: conformance_tabular_artifacts
+  type: volume
+  host: null
+  port: null
+  protocol: null
+  volume: conformance_tabular_artifacts
+  mount_path: /opt/airflow/artifacts/conformance-tabular
+  mode: rw
+request:
+  project_id: conformance-tabular
+  required_by:
+  - conformance-tabular.synthetic.materialize
+  justification: Persistir artefactos oficiais e evidências por execução.
