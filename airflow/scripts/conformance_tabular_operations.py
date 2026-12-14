@@ -55,10 +55,12 @@ def verify_quality(configuration):
     LOG.info('Quality passed: tests=%d invocation=%s',len(tests),result['metadata']['invocation_id'])
 
 
-def ingest(configuration,batch):
+def ingest(configuration,batch,parent_namespace,parent_job,parent_run):
     from airflow.sdk import Connection
     connection=Connection.get(KEY+'_raw');runtime=configuration['runtime']
     env=os.environ.copy();env.update(DLT_PROJECT_DIR=str(ROOT/'dlt'),DLT_CONFIG_FOLDER='.dlt',DLT_USE_JSON='simplejson',DLT_PIPELINES_DIR=runtime['state_dir'],PYTHONPATH=str(ROOT/'dlt'))
+    env['OPENLINEAGE_CONTEXT']=json.dumps({'parent':{'run':{'runId':parent_run},'job':{'namespace':parent_namespace,'name':parent_job}}})
+    env['SYNTHETIC_ENVIRONMENT']=runtime['environment']
     value={'database':connection.schema,'username':connection.login,'password':connection.password,'host':connection.host,'port':connection.port,'query':connection.extra_dejson}
     target=Path(configuration['artifacts'])/'dlt';target.mkdir(parents=True,exist_ok=True)
     subprocess.run([runtime['dlt_python'],str(ROOT/'dlt/pipelines/load_observations.py'),'--batch',str(batch),'--artifacts',str(target)],input=json.dumps(value),text=True,env=env,cwd=ROOT/'dlt',check=True)

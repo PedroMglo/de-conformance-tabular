@@ -33,13 +33,13 @@ def synthetic():
     with TaskGroup('prepare'):
         ready=prepare_run()
     @task
-    def ingest_records(configuration,batch):
+    def ingest_records(configuration,batch,parent_namespace,parent_job,parent_run):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
         from scripts.conformance_tabular_operations import ingest
-        ingest(configuration,batch)
+        ingest(configuration,batch,parent_namespace,parent_job,parent_run)
     with TaskGroup('ingestion'):
-        loaded=ingest_records(ready,'{{ params.batch }}')
+        loaded=ingest_records(ready,'{{ params.batch }}',*PARENT)
 
     @task
     def build_models(configuration,parent_namespace,parent_job,parent_run):
