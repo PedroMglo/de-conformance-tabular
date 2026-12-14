@@ -22,7 +22,7 @@ def prepare():
     run_key=str(uuid.uuid5(uuid.NAMESPACE_URL,context['run_id']))
     artifacts=Path(runtime['artifact_root'])/run_key
     artifacts.mkdir(parents=True,exist_ok=True)
-    (artifacts/'execution.json').write_text(json.dumps({'project_id':PROJECT,'dag_id':context['dag'].dag_id,'run_id':context['run_id'],'synthetic':True,'environment':runtime['environment']}))
+    (artifacts/'execution.json').write_text(json.dumps({'project_id':PROJECT,'dag_id':context['dag'].dag_id,'run_id':context['run_id'],'synthetic':True,'environment':runtime['environment'],'code_marker':'tabular-rollout-v2'}))
     return {'runtime':runtime,'artifacts':str(artifacts)}
 
 
